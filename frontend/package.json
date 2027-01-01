@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "bindings": "cd .. && wails3 generate bindings -ts -i -names -f=-tags=purego",
+    "bindings": "cd .. && wails generate bindings -ts -i -names -f=-tags=purego",
     "dev": "pnpm bindings && vite --host",
     "build": "pnpm bindings && run-p type-check \"bundle {@}\" --",
     "build-only": "pnpm bindings && pnpm bundle",
