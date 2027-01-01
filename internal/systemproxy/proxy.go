@@ -7,6 +7,7 @@ import (
 	"net"
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 	"sync"
 
@@ -65,6 +66,19 @@ func splitServer(server string) (string, string) {
 		return server, ""
 	}
 	return serverName, serverPort
+}
+
+// ensureLoopbackBypass guarantees the system-proxy bypass list always covers
+// loopback, so the app's own Clash API calls (and any localhost traffic) never
+// route back into the proxy. Never removable by user config.
+func ensureLoopbackBypass(bypass string) string {
+	items := splitBypass(bypass)
+	for _, v := range []string{"localhost", "127.0.0.1", "::1"} {
+		if !slices.Contains(items, v) {
+			items = append(items, v)
+		}
+	}
+	return strings.Join(items, ";")
 }
 
 func splitBypass(bypass string) []string {

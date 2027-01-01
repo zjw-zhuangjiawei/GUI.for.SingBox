@@ -49,7 +49,7 @@ func setProxy(enabled bool, server, proxyType, bypass string, services []string)
 			socksState = state
 		}
 
-		bypassItems := splitBypass(bypass)
+		bypassItems := splitBypass(ensureLoopbackBypass(bypass))
 		if len(bypassItems) == 0 {
 			bypassItems = []string{"Empty"}
 		}
